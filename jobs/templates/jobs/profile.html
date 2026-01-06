@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Profile - Job Portal{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="form-container">
+        <h2><i class="bi bi-person-circle me-2"></i>My Profile</h2>
+        
+        <div class="mb-4">
+            <h5>Account Information</h5>
+            <hr>
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <strong>Email:</strong> {{ user.email }}
+                </div>
+                <div class="col-md-6">
+                    <strong>Role:</strong> 
+                    {% if user.role == 'user' %}
+                        <span class="badge bg-primary">Job Seeker</span>
+                    {% elif user.role == 'employer' %}
+                        <span class="badge bg-success">Employer</span>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <strong>First Name:</strong> {{ user.first_name|default:"Not set" }}
+                </div>
+                <div class="col-md-6">
+                    <strong>Last Name:</strong> {{ user.last_name|default:"Not set" }}
+                </div>
+            </div>
+            {% if user.phone %}
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <strong>Phone:</strong> {{ user.phone }}
+                </div>
+            </div>
+            {% endif %}
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <strong>Date Joined:</strong> {{ user.date_joined|date:"F d, Y" }}
+                </div>
+            </div>
+        </div>
+        
+        <div class="text-center">
+            <a href="{% url 'jobs:home' %}" class="btn btn-primary">
+                <i class="bi bi-arrow-left me-2"></i>Back to Home
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

@@ -1,0 +1,102 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Post a Job - Job Portal{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="form-container">
+        <h2><i class="bi bi-plus-circle me-2"></i>Post a New Job</h2>
+        
+        <form method="POST" class="needs-validation" novalidate>
+            {% csrf_token %}
+            
+            <div class="row">
+                <div class="col-md-8 mb-3">
+                    <label for="title" class="form-label">Job Title <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" id="title" name="title" required>
+                    <div class="invalid-feedback">
+                        Please provide a job title.
+                    </div>
+                </div>
+                
+                <div class="col-md-4 mb-3">
+                    <label for="job_type" class="form-label">Job Type <span class="text-danger">*</span></label>
+                    <select class="form-select" id="job_type" name="job_type" required>
+                        <option value="">Select Type</option>
+                        <option value="Full-Time">Full-Time</option>
+                        <option value="Part-Time">Part-Time</option>
+                        <option value="Contract">Contract</option>
+                        <option value="Remote">Remote</option>
+                    </select>
+                    <div class="invalid-feedback">
+                        Please select a job type.
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label for="company_name" class="form-label">Company Name <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" id="company_name" name="company_name" required>
+                    <div class="invalid-feedback">
+                        Please provide company name.
+                    </div>
+                </div>
+                
+                <div class="col-md-6 mb-3">
+                    <label for="location" class="form-label">Location <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" id="location" name="location" required 
+                           placeholder="e.g., New York, NY or Remote">
+                    <div class="invalid-feedback">
+                        Please provide location.
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mb-3">
+                <label for="salary_range" class="form-label">Salary Range</label>
+                <input type="text" class="form-control" id="salary_range" name="salary_range" 
+                       placeholder="e.g., $50,000 - $70,000">
+            </div>
+            
+            <div class="mb-3">
+                <label for="description" class="form-label">Job Description <span class="text-danger">*</span></label>
+                <textarea class="form-control" id="description" name="description" rows="6" required 
+                          placeholder="Describe the job responsibilities, role, and what you're looking for..."></textarea>
+                <div class="invalid-feedback">
+                    Please provide job description.
+                </div>
+            </div>
+            
+            <div class="mb-3">
+                <label for="requirements" class="form-label">Requirements</label>
+                <textarea class="form-control" id="requirements" name="requirements" rows="4" 
+                          placeholder="List the required skills, qualifications, and experience..."></textarea>
+            </div>
+            
+            <div class="mb-3">
+                <label for="benefits" class="form-label">Benefits</label>
+                <textarea class="form-control" id="benefits" name="benefits" rows="3" 
+                          placeholder="List the benefits and perks..."></textarea>
+            </div>
+            
+            <div class="mb-3">
+                <label for="application_deadline" class="form-label">Application Deadline <span class="text-danger">*</span></label>
+                <input type="date" class="form-control" id="application_deadline" name="application_deadline" required>
+                <div class="invalid-feedback">
+                    Please select application deadline.
+                </div>
+            </div>
+            
+            <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                <a href="{% url 'jobs:employer_dashboard' %}" class="btn btn-outline-secondary">Cancel</a>
+                <button type="submit" class="btn btn-primary btn-lg">
+                    <i class="bi bi-check-circle me-2"></i>Post Job
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
+

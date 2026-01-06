@@ -1,0 +1,108 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Home - Job Portal{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h1>Find Your Dream Job Today</h1>
+                <p>Discover thousands of job opportunities from top companies. Join thousands of professionals who found their perfect match.</p>
+                <div class="d-flex gap-3 flex-wrap">
+                    <a href="{% url 'jobs:job_list' %}" class="btn btn-light btn-lg">
+                        <i class="bi bi-search me-2"></i>Browse Jobs
+                    </a>
+                    {% if not user.is_authenticated %}
+                    <a href="{% url 'jobs:register' %}" class="btn btn-outline-light btn-lg">
+                        <i class="bi bi-person-plus me-2"></i>Get Started
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="col-lg-6 text-center mt-4 mt-lg-0">
+                <i class="bi bi-briefcase-fill" style="font-size: 200px; opacity: 0.3;"></i>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Jobs Section -->
+<section class="container mb-5">
+    <div class="row mb-4">
+        <div class="col-12">
+            <h2 class="text-center mb-3">Featured Jobs</h2>
+            <p class="text-center text-muted">Explore the latest job opportunities</p>
+        </div>
+    </div>
+    
+    <div class="row">
+        {% if jobs %}
+            {% for job in jobs|slice:":6" %}
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="job-card">
+                    <h5><a href="{% url 'jobs:job_detail' job.id %}" class="text-decoration-none">{{ job.title }}</a></h5>
+                    <div class="company-name">{{ job.company_name }}</div>
+                    <div class="job-meta">
+                        <span><i class="bi bi-geo-alt"></i>{{ job.location }}</span>
+                        <span><i class="bi bi-currency-dollar"></i>{{ job.salary_range }}</span>
+                    </div>
+                    <div class="mb-3">
+                        <span class="job-type {{ job.job_type|lower|slugify }}">{{ job.job_type }}</span>
+                    </div>
+                    <p class="text-muted small">{{ job.description|truncatewords:20 }}</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <small class="text-muted"><i class="bi bi-clock"></i> {{ job.created_at|timesince }} ago</small>
+                        <a href="{% url 'jobs:job_detail' job.id %}" class="btn btn-sm btn-primary">View Details</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="col-12">
+                <div class="alert alert-info text-center">
+                    <i class="bi bi-info-circle me-2"></i>No jobs available at the moment. Check back later!
+                </div>
+            </div>
+        {% endif %}
+    </div>
+    
+    {% if jobs %}
+    <div class="text-center mt-4">
+        <a href="{% url 'jobs:job_list' %}" class="btn btn-primary btn-lg">
+            View All Jobs <i class="bi bi-arrow-right ms-2"></i>
+        </a>
+    </div>
+    {% endif %}
+</section>
+
+<!-- Features Section -->
+<section class="container mb-5 py-5">
+    <div class="row">
+        <div class="col-md-4 text-center mb-4 mb-md-0">
+            <div class="mb-3">
+                <i class="bi bi-search" style="font-size: 3rem; color: var(--primary-color);"></i>
+            </div>
+            <h4>Easy Search</h4>
+            <p class="text-muted">Find jobs by title, location, or company. Our advanced search makes job hunting easy.</p>
+        </div>
+        <div class="col-md-4 text-center mb-4 mb-md-0">
+            <div class="mb-3">
+                <i class="bi bi-shield-check" style="font-size: 3rem; color: var(--success-color);"></i>
+            </div>
+            <h4>Trusted Employers</h4>
+            <p class="text-muted">All our employers are verified. Apply with confidence to legitimate opportunities.</p>
+        </div>
+        <div class="col-md-4 text-center">
+            <div class="mb-3">
+                <i class="bi bi-lightning-charge" style="font-size: 3rem; color: var(--warning-color);"></i>
+            </div>
+            <h4>Quick Apply</h4>
+            <p class="text-muted">Apply to jobs with just one click. Save time and focus on what matters.</p>
+        </div>
+    </div>
+</section>
+{% endblock %}
+

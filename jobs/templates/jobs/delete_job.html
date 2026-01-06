@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Delete Job - Job Portal{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="form-container">
+        <h2><i class="bi bi-exclamation-triangle me-2 text-danger"></i>Delete Job Posting</h2>
+        
+        <div class="alert alert-warning">
+            <i class="bi bi-exclamation-triangle me-2"></i>
+            <strong>Warning:</strong> Are you sure you want to delete "{{ job.title }}"?
+            This action cannot be undone.
+        </div>
+        
+        <div class="mb-4">
+            <h5>Job Details:</h5>
+            <ul>
+                <li><strong>Title:</strong> {{ job.title }}</li>
+                <li><strong>Company:</strong> {{ job.company_name }}</li>
+                <li><strong>Location:</strong> {{ job.location }}</li>
+                <li><strong>Applications:</strong> {{ job.application_set.count }}</li>
+            </ul>
+        </div>
+        
+        <form method="POST" class="needs-validation">
+            {% csrf_token %}
+            <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                <a href="{% url 'jobs:employer_dashboard' %}" class="btn btn-outline-secondary">Cancel</a>
+                <button type="submit" class="btn btn-danger btn-lg">
+                    <i class="bi bi-trash me-2"></i>Delete Job
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
+

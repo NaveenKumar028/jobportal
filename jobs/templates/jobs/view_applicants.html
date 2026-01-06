@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Applicants for {{ job.title }} - Job Portal{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h1 class="mb-3">Applicants for "{{ job.title }}"</h1>
+                    <p class="text-muted">{{ applications.count }} application(s) received</p>
+                </div>
+                <a href="{% url 'jobs:employer_dashboard' %}" class="btn btn-outline-secondary">
+                    <i class="bi bi-arrow-left me-2"></i>Back to Dashboard
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    {% if applications %}
+    <div class="dashboard-card">
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>Applicant Name</th>
+                        <th>Email</th>
+                        <th>Applied Date</th>
+                        <th>Cover Letter</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for application in applications %}
+                    <tr>
+                        <td><strong>{{ application.applicant.first_name }} {{ application.applicant.last_name }}</strong></td>
+                        <td>{{ application.applicant.email }}</td>
+                        <td>{{ application.applied_at|date:"M d, Y" }}</td>
+                        <td>
+                            <button type="button" class="btn btn-sm btn-outline-info" data-bs-toggle="modal" data-bs-target="#coverLetterModal{{ application.id }}">
+                                View
+                            </button>
+                        </td>
+                        <td>
+                            <form method="POST" action="{% url 'jobs:update_application_status' application.id %}" class="d-inline">
+                                {% csrf_token %}
+                                <select name="status" class="form-select form-select-sm" onchange="this.form.submit()">
+                                    <option value="pending" {% if application.status == 'pending' %}selected{% endif %}>Pending</option>
+                                    <option value="accepted" {% if application.status == 'accepted' %}selected{% endif %}>Accepted</option>
+                                    <option value="rejected" {% if application.status == 'rejected' %}selected{% endif %}>Rejected</option>
+                                </select>
+                            </form>
+                        </td>
+                        <td>
+                            <a href="mailto:{{ application.applicant.email }}" class="btn btn-sm btn-outline-primary">
+                                <i class="bi bi-envelope"></i> Contact
+                            </a>
+                        </td>
+                    </tr>
+                    
+                    <!-- Cover Letter Modal -->
+                    <div class="modal fade" id="coverLetterModal{{ application.id }}" tabindex="-1">
+                        <div class="modal-dialog modal-lg">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title">Cover Letter - {{ application.applicant.first_name }} {{ application.applicant.last_name }}</h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                </div>
+                                <div class="modal-body">
+                                    <p style="white-space: pre-wrap;">{{ application.cover_letter }}</p>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    {% else %}
+    <div class="dashboard-card">
+        <div class="alert alert-info text-center">
+            <i class="bi bi-info-circle me-2"></i>No applications received for this job yet.
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
+

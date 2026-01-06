@@ -1,0 +1,130 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ job.title }} - Job Portal{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row">
+        <div class="col-lg-8">
+            <!-- Job Details -->
+            <div class="job-card mb-4">
+                <h2 class="mb-3">{{ job.title }}</h2>
+                <div class="company-name mb-3">{{ job.company_name }}</div>
+                
+                <div class="job-meta mb-4">
+                    <span><i class="bi bi-geo-alt"></i>{{ job.location }}</span>
+                    <span><i class="bi bi-currency-dollar"></i>{{ job.salary_range }}</span>
+                    <span><i class="bi bi-clock"></i>{{ job.created_at|timesince }} ago</span>
+                    <span><i class="bi bi-briefcase"></i><span class="job-type {{ job.job_type|lower|slugify }}">{{ job.job_type }}</span></span>
+                </div>
+                
+                <div class="mb-4">
+                    <h5>Job Description</h5>
+                    <div class="text-muted" style="white-space: pre-wrap;">{{ job.description }}</div>
+                </div>
+                
+                {% if job.requirements %}
+                <div class="mb-4">
+                    <h5>Requirements</h5>
+                    <div class="text-muted" style="white-space: pre-wrap;">{{ job.requirements }}</div>
+                </div>
+                {% endif %}
+                
+                {% if job.benefits %}
+                <div class="mb-4">
+                    <h5>Benefits</h5>
+                    <div class="text-muted" style="white-space: pre-wrap;">{{ job.benefits }}</div>
+                </div>
+                {% endif %}
+                
+                <div class="mb-4">
+                    <h5>Application Deadline</h5>
+                    <p class="text-muted">{{ job.application_deadline|date:"F d, Y" }}</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-4">
+            <!-- Application Card -->
+            <div class="job-card">
+                <h5 class="mb-4">Apply for this Job</h5>
+                
+                {% if user.is_authenticated %}
+                    {% if user.role == 'user' %}
+                        {% if not has_applied %}
+                            <form method="POST" action="{% url 'jobs:apply_job' job.id %}">
+                                {% csrf_token %}
+                                
+                                <div class="mb-3">
+                                    <label for="cover_letter" class="form-label">Cover Letter</label>
+                                    <textarea class="form-control" id="cover_letter" name="cover_letter" rows="5" required 
+                                              placeholder="Tell us why you're a great fit for this position..."></textarea>
+                                </div>
+                                
+                                <div class="d-grid">
+                                    <button type="submit" class="btn btn-primary btn-lg">
+                                        <i class="bi bi-send me-2"></i>Apply Now
+                                    </button>
+                                </div>
+                            </form>
+                        {% else %}
+                            <div class="alert alert-success">
+                                <i class="bi bi-check-circle me-2"></i>You have already applied for this job.
+                            </div>
+                            <a href="{% url 'jobs:my_applications' %}" class="btn btn-outline-primary">
+                                View My Applications
+                            </a>
+                        {% endif %}
+                    {% elif user.role == 'employer' %}
+                        {% if user == job.employer.user %}
+                            <div class="alert alert-info">
+                                <i class="bi bi-info-circle me-2"></i>This is your job posting.
+                            </div>
+                            <a href="{% url 'jobs:employer_dashboard' %}" class="btn btn-primary">
+                                Go to Dashboard
+                            </a>
+                        {% else %}
+                            <div class="alert alert-warning">
+                                <i class="bi bi-exclamation-triangle me-2"></i>Only job seekers can apply for jobs.
+                            </div>
+                        {% endif %}
+                    {% endif %}
+                {% else %}
+                    <div class="alert alert-warning">
+                        <i class="bi bi-exclamation-triangle me-2"></i>You need to login to apply for this job.
+                    </div>
+                    <div class="d-grid gap-2">
+                        <a href="{% url 'jobs:login' %}" class="btn btn-primary">Login</a>
+                        <a href="{% url 'jobs:register' %}" class="btn btn-outline-primary">Create Account</a>
+                    </div>
+                {% endif %}
+            </div>
+            
+            <!-- Job Summary -->
+            <div class="job-card mt-4">
+                <h5 class="mb-3">Job Summary</h5>
+                <div class="mb-2">
+                    <strong>Company:</strong> {{ job.company_name }}
+                </div>
+                <div class="mb-2">
+                    <strong>Location:</strong> {{ job.location }}
+                </div>
+                <div class="mb-2">
+                    <strong>Job Type:</strong> {{ job.job_type }}
+                </div>
+                <div class="mb-2">
+                    <strong>Salary:</strong> {{ job.salary_range }}
+                </div>
+                <div class="mb-2">
+                    <strong>Posted:</strong> {{ job.created_at|date:"F d, Y" }}
+                </div>
+                <div>
+                    <strong>Deadline:</strong> {{ job.application_deadline|date:"F d, Y" }}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
